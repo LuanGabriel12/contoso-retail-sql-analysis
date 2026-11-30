@@ -2,7 +2,6 @@
 
 Solução de análise de desempenho comercial e **Business Intelligence** construída sobre o banco relacional **ContosoRetailDW** (`SQL Server` + `Power BI Desktop`), combinando auditoria de qualidade de dados em T-SQL, modelagem dimensional em **Esquema Estrela**, medidas DAX validadas e um relatório executivo interativo de 3 páginas.
 
-> **Aviso de escopo:** Este é um projeto **demonstrativo e educacional de portfólio**, desenvolvido em ambiente local sobre a base fictícia de varejo `ContosoRetailDW` da Microsoft. Ele **não** representa uma implantação em ambiente corporativo de produção.
 
 ---
 
@@ -112,7 +111,6 @@ Detalhes completos de Power Query, limpeza de dados (`Text.Trim` em `'Cameras an
 | **Banco Relacional** | SQL Server (`ContosoRetailDW`) | `SELECT`, `WHERE`, `DISTINCT`, `TOP`, `ORDER BY`, `COUNT`, `SUM`, `AVG`, `GROUP BY`, `HAVING`, `INNER JOIN`, `LEFT JOIN`, `COUNT(DISTINCT)`, `IN`, `NOT IN`, `BETWEEN`, `IS NULL`, `YEAR`, `MONTH`, `CASE WHEN`, CTEs, subconsultas, `ROW_NUMBER() OVER (PARTITION BY ...)`, `CAST`, `NULLIF` |
 | **ETL / Tratamento** | Power Query (M) | Importação SQL Server, seleção de colunas, tipagem explícita, mesclagem de dimensões (Snowflake -> Estrela), `Text.Trim`, filtro temporal (`2007–2009`), colunas auxiliares de ordenação |
 | **Modelagem & BI** | Power BI Desktop (`.pbip`) | Esquema Estrela (5 tabelas), relacionamentos `1:N` unidirecionais, medidas DAX com `SUM` e `DIVIDE`, cartões, segmentadores, filtros Top N / Bottom N |
-| **Versionamento** | Git / GitHub | Preservação integral da `main` (V1) e evolução isolada em `feature/business-intelligence-v2` |
 
 ---
 
@@ -152,7 +150,7 @@ Todas as medidas estão documentadas em [`powerbi/measures.dax`](powerbi/measure
 
 ### 7.2 Exercícios Originais V1 (Preservados Integralmente)
 
-Os 10 scripts originais escritos pessoalmente na V1 permanecem intactos na raiz de `sql/` (`01_analise_anual.sql` a `10_produtos_acima_media.sql`), acompanhados de suas 3 capturas originais do SSMS em `screenshots/` (`01_desempenho_canais.png`, `02_faixa_precos.png` e `03_produtos_acima_media.png`).
+Os 10 scripts originais escritos pessoalmente na V1 permanecem intactos em `sql/v1_exploratory/` (`01_analise_anual.sql` a `10_produtos_acima_media.sql`), acompanhados de suas 3 capturas originais do SSMS em `screenshots/` (`01_desempenho_canais.png`, `02_faixa_precos.png` e `03_produtos_acima_media.png`).
 
 ---
 
@@ -183,7 +181,7 @@ Todos os números abaixo foram executados sobre o banco local `ContosoRetailDW` 
 
 ### Pré-requisitos
 - SQL Server (2019/2022/2025) + SSMS ou `sqlcmd`
-- Base relacional **ContosoRetailDW** restaurada localmente ([download oficial da Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=18279)); o dataset não é redistribuído neste repositório. Para preencher o PBIP, é necessário ter o SQL Server ativo, restaurar a base e atualizar o modelo. A abertura do projeto foi verificada; a atualização dos dados não foi repetida nesta publicação porque o serviço local estava parado.
+- Base relacional **ContosoRetailDW** restaurada localmente ([download oficial da Microsoft](https://www.microsoft.com/en-us/download/details.aspx?id=18279)); o dataset não é redistribuído neste repositório. Para preencher o PBIP, é necessário ter o SQL Server ativo, restaurar a base e atualizar o modelo.
 - Power BI Desktop (versão recente com suporte a projetos `.pbip`)
 
 ### Passo a Passo
@@ -201,8 +199,7 @@ Todos os números abaixo foram executados sobre o banco local `ContosoRetailDW` 
 
 1. **Dados demonstrativos:** `ContosoRetailDW` é uma base sintética (2007–2009), com pequenas peculiaridades cadastrais documentadas em [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) (ex.: lojas com `OpenDate` em meados de 2009 possuindo vendas distribuídas em 12 meses).
 2. **Escopo financeiro:** `Lucro Comercial = SalesAmount - TotalCost` representa margem bruta comercial sobre vendas faturadas (líquidas de desconto). Não contempla estornos financeiros de devoluções (`ReturnAmount`), tributos ou despesas operacionais (aluguel, folha, logística).
-3. **Tabela fato única na V2:** O modelo estrela analisa `dbo.FactSales` (100% em `USD`). Transações individuais de clientes em `dbo.FactOnlineSales` permanecem cobertas na consulta original V1 (`sql/09_top_clientes_online.sql`).
-4. **Projeto fora de produção:** Construído localmente para portfólio, aprendizado estruturado e demonstração técnica.
+3. **Tabela fato única na V2:** O modelo estrela analisa `dbo.FactSales` (100% em `USD`). Transações individuais de clientes em `dbo.FactOnlineSales` permanecem cobertas na consulta original V1 (`sql/v1_exploratory/09_top_clientes_online.sql`).
 
 ---
 
@@ -212,13 +209,6 @@ Todos os números abaixo foram executados sobre o banco local `ContosoRetailDW` 
 - [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) — Dicionário de dados, fórmulas e achados de qualidade
 - [`powerbi/model_documentation.md`](powerbi/model_documentation.md) e [`powerbi/dashboard_specification.md`](powerbi/dashboard_specification.md) — Documentação completa do modelo e das 3 páginas visuais
 - [`reports/sql_dax_validation_report.md`](reports/sql_dax_validation_report.md) — Reconciliação completa SQL vs. DAX
-
----
-
-## 12. Minha Contribuição e Assistência de IA
-
-- **Minha contribuição:** Desenvolvi originalmente no SSMS as 10 consultas comerciais da V1 (`sql/01..10_*.sql`), conduzi a exploração prática do banco `ContosoRetailDW`, defini os objetivos empresariais e restringi explicitamente a evolução V2 ao conjunto de recursos SQL Server e Power BI compatíveis com meu domínio atual.
-- **Assistência de IA:** Utilizei um assistente de IA como mentor técnico na evolução V2 para estruturar a arquitetura modular do repositório, escrever scripts de auditoria e reconciliação, estruturar o projeto Power BI (`.pbip`), validar a equivalência SQL vs. DAX e produzir guias de estudo, desafios práticos e preparação para entrevistas — com todos os resultados executados e verificados sobre o banco real e o Power BI Desktop local.
 
 ---
 

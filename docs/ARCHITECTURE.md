@@ -45,7 +45,7 @@ flowchart LR
 
 ## 2. Princípios Arquiteturais Adotados
 
-1. **Preservação Integral da V1:** Os dez scripts originais (`sql/01_analise_anual.sql` a `sql/10_produtos_acima_media.sql`), as três capturas do SSMS (`screenshots/`) e o histórico Git da `main` permanecem intactos. Toda a evolução V2 ocorre na branch `feature/business-intelligence-v2`.
+1. **Preservação Integral da V1:** Os dez scripts originais (`sql/v1_exploratory/01_analise_anual.sql` a `sql/v1_exploratory/10_produtos_acima_media.sql`), as três capturas do SSMS (`screenshots/`) e o histórico Git da `main` permanecem intactos.
 2. **Aderência Estrita ao Nível Técnico:** Todos os scripts SQL e medidas DAX utilizam exclusivamente recursos dominados e documentados pelo autor — sem complexidade artificial (`LAG`, `CALCULATE`, Time Intelligence avançada ou bibliotecas Python de análise/gráficos).
 3. **Separação por Responsabilidade (SQL Modular):**
    - `sql/validation/`: garante confiabilidade antes de responder perguntas de negócio (chaves primárias, granularidade, nulos, órfãos, anti-fan-out e regra da margem ponderada).

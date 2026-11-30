@@ -17,7 +17,7 @@ Este documento descreve a estrutura, granularidade, tipos de dados, relacionamen
 | `dbo.DimChannel` | `DimChannel` (Dimensão) | 4 linhas | `ChannelKey` | 1 linha por canal de vendas |
 | `dbo.DimCurrency` | Referência de auditoria de moeda | 28 linhas | `CurrencyKey` | 1 linha por moeda (100% da `FactSales` usa `CurrencyKey = 1` — `USD`) |
 
-> **Observação sobre preservação da V1:** As consultas originais `sql/09_top_clientes_online.sql` (V1) também consultam `dbo.FactOnlineSales` e `dbo.DimCustomer`. O modelo de BI da V2 foca exclusivamente no núcleo comercial da `dbo.FactSales` e nas quatro dimensões do esquema estrela (`DimProduct`, `DimStore`, `DimDate` e `DimChannel`).
+> **Observação sobre preservação da V1:** As consultas originais `sql/v1_exploratory/09_top_clientes_online.sql` (V1) também consultam `dbo.FactOnlineSales` e `dbo.DimCustomer`. O modelo de BI da V2 foca exclusivamente no núcleo comercial da `dbo.FactSales` e nas quatro dimensões do esquema estrela (`DimProduct`, `DimStore`, `DimDate` e `DimChannel`).
 
 ---
 
