@@ -1,5 +1,9 @@
 # Contoso Retail | Business Intelligence & SQL Commercial Analysis (V2)
 
+**Quick overview (EN).** Retail BI case study on the synthetic ContosoRetailDW dataset. SQL Server, T-SQL, Power BI and DAX support a three-page dashboard on 3.41 million sales rows, with SQL-to-DAX reconciliation across six reporting slices.
+
+[Dashboard screenshot](reports/01_powerbi_visao_executiva.png) · [SQL–DAX validation](reports/sql_dax_validation_report.md)
+
 Solução de análise de desempenho comercial e **Business Intelligence** construída sobre o banco relacional **ContosoRetailDW** (`SQL Server` + `Power BI Desktop`), combinando auditoria de qualidade de dados em T-SQL, modelagem dimensional em **Esquema Estrela**, medidas DAX validadas e um relatório executivo interativo de 3 páginas.
 
 
