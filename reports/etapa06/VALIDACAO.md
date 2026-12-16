@@ -1,5 +1,11 @@
 # Retomada da Etapa 06: evidência de execução
 
+## Adendo da Etapa 07: demonstração privada no Power BI Desktop
+
+A referência é o **vídeo completo com áudio (2 min 44 s; 163,503 s medidos)**, conferido em privado. A gravação mostra 2008 + Online (~0:24), 2009 + Store + Computers (~0:36), a exibição do total geral novamente (~0:48), seleção de categoria em Produtos (~0:54–1:12), recorte Store em Lojas (~1:18–1:30) e cascata nativa da rede (~1:36–2:30). Os cortes não comprovam a sequência completa de reset sincronizado. O arquivo não foi incluído no Git nem publicado.
+
+Não confundir a versão V2 preservada, a variante nativa do Power BI Desktop e a prévia HTML de agregados. Não foram reexecutados SQL Server nem a exportação DAX nesta revisão documental. Permanecem sem cobertura exaustiva todos os segmentadores, interações entre visuais, reset sincronizado entre páginas e foco pelo teclado. O histórico abaixo permanece inalterado.
+
 ## O que foi validado
 
 - SQL Server **17.0.1000.7**, ContosoRetailDW, collation `SQL_Latin1_General_CP1_CI_AS`, login integrado local. Leitura com sqlcmd; nenhuma configuração, dado de origem ou projeto V2 foi alterado.
