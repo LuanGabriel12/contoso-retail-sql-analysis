@@ -43,3 +43,21 @@ O Power BI Desktop exibiu a Visão Executiva com o modelo carregado. Os gráfico
 ## Evidências portáteis
 
 [Anual](annual.csv) · [Dois efeitos consolidados](portfolio_bridge.csv) · [Escopos](bridge_scopes.csv) · [Grupos](category_channel_bridge.csv) · [Finanças por grupo](group_finance.csv) · [HTML](../../preview/index.html) · [PDF](resumo-executivo.pdf) · [Chrome](preview-desktop.png). Nenhum dado de cliente, linha transacional ou detalhe local acompanha estas evidências.
+## Variante atualizada no Power BI Desktop
+
+A cópia isolada foi aberta e atualizada no Power BI Desktop 2.160.1151.0. A V2 original e os dois resultados históricos acima permanecem intactos. Uma terceira execução usou **exportação normal**, sem a opção de diagnóstico: a medida da variante converte os dois operandos de DIVIDE em Double e preserva a formatação de tela com duas casas. O resultado do modelo é numérico, não texto formatado.
+
+| Comparação direta da medida atualizada | Resultado |
+|---|---:|
+| Chaves / métricas comparadas | 33 × 6 = 198 |
+| Iguais exatamente | 135 |
+| Diferenças não nulas dentro da tolerância original | 63 |
+| Fora da tolerância / ausentes | 0 |
+| Ordem de rankings por receita bruta e chave | 3 de 3 iguais |
+| Maior diferença absoluta de receita por unidade | USD 0,0000000000005 |
+
+Em tabelas desconectadas, o motor importou **sete** linhas na ponte fixa de categoria × canal, sem uma segunda barra de entrada para 2009. O acumulado bruto foi USD **3.740.483.119,1823072**, diferença de **+USD 0,0000072** do saldo auditado de 2009. Novos, descontinuados e volumes não positivos retornaram zero. A prova abaixo distingue consulta de modelo e validação do visual.
+
+- [Resumo comparativo](variant_measure/summary_original_and_variant.csv) · [Valores brutos agregados da variante](variant_measure/aggregates.csv) · [Contextos DAX](variant_measure/contexts.csv) · [Sete movimentos](variant_measure/waterfall.csv) · [Saldo calculado](variant_measure/ending.csv).
+- Recorte **2008 / Online**: USD 937.069.110,9298 e 3.942.776 unidades. Recorte **2009 / Store / Computers**: USD 617.083.601,3369 e 2.099.168 unidades. Estes são resultados no motor, não prova dos cliques nos slicers.
+- O gerador prepara a quarta página com um Waterfall nativo e mantém as três páginas originais. Validar o desenho final, os filtros cruzados, a navegação, o reset e uma gravação são etapas distintas; não são inferidos da consulta Tabular. A [prévia HTML](../../preview/index.html) não é captura do PBIP.
