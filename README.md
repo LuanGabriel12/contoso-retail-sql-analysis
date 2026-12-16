@@ -1,4 +1,19 @@
-# Contoso Retail | Business Intelligence & SQL Commercial Analysis (V2)
+# Contoso Retail Analytics | Etapa 06 + referência V2
+
+**Por que a receita caiu com mais unidades?** Na referência histórica, de 2008 para 2009 as unidades cresceram **20,06%**, mas a receita média por unidade caiu **24,22%** (de USD 248,99 para 188,68); o faturamento caiu **USD 370,75 milhões (−9,02%)**. O ganho de volume não compensou a redução da média unitária. Essa média carrega mix e preços realizados: não demonstra que uma promoção ou corte de preço causou a queda.
+
+**Quick overview (EN).** The original SQL Server/Power BI retail model is preserved. The new T-SQL revenue bridge separates volume, mix and within-group revenue per unit, plus entries, exits and nonpositive-volume groups. The executive preview uses previously published annual aggregates; live Contoso SQL and Power BI refresh/DAX validation remain pending because the local SQL service was stopped and the offline project had no populated visual cache. Independent Decimal regression and T-SQL syntax checks don’t substitute for those runtime checks.
+
+[Prévia HTML](preview/index.html) · [Resumo PDF de uma página](reports/etapa06/resumo-executivo.pdf) · [Validação e pendências](reports/etapa06/VALIDACAO.md) · [Reprodução e entrevista](docs/ETAPA06.md) · [T-SQL](sql/etapa06/) · [DAX](powerbi/etapa06/reconciliation.dax)
+
+[![Captura da nova prévia HTML no Chrome; não é o Power BI](reports/etapa06/preview-desktop.png)](preview/index.html)
+
+A prévia tem escopo fixo. A ponte de **dois efeitos** usa totais anuais já publicados; a separação por categoria e categoria × canal está implementada, mas sem novo resultado alegado. Para testar sem Power BI, abra o HTML ou PDF; para reproduzir com a fonte local, siga as instruções de [ETAPA06.md](docs/ETAPA06.md).
+
+---
+
+## V2 · documentação histórica preservada
+
 
 **Quick overview (EN).** Retail BI case study on the synthetic ContosoRetailDW dataset. SQL Server, T-SQL, Power BI and DAX support a three-page dashboard on 3.41 million sales rows, with SQL-to-DAX reconciliation across six reporting slices.
 
