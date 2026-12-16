@@ -4,7 +4,7 @@
 
 **Quick overview (EN).** Live read-only SQL Server checks confirm the original annual totals and separate volume, mix and within-group unit revenue at category and category × channel levels. The aggregate-only HTML preview is not a Power BI capture. A real Power BI Desktop refresh verified the nine SQL/DAX controls: the original revenue-per-unit measure returns four decimals, while a separate Double diagnostic matches all 198 cells within the original tolerances. Raw differences are retained.
 
-[Prévia HTML](preview/index.html) · [Resumo PDF executivo](reports/etapa06/resumo-executivo.pdf) · [Validação e pendências](reports/etapa06/VALIDACAO.md) · [Reprodução e entrevista](docs/ETAPA06.md) · [T-SQL](sql/etapa06/) · [DAX](powerbi/etapa06/reconciliation.dax)
+[Prévia HTML](preview/index.html) · [Resumo PDF executivo](reports/etapa06/resumo-executivo.pdf) · [Validação e pendências](reports/etapa06/VALIDACAO.md) · [Reprodução e entrevista](docs/ETAPA06.md) · [T-SQL](sql/etapa06/) · [DAX](powerbi/etapa06/reconciliation.dax) · [Variante local PBIP](docs/ETAPA06.md#variante-local-do-power-bi-desktop-sem-substituir-a-v2)
 
 [![Captura da nova prévia HTML no Chrome; não é o Power BI](reports/etapa06/preview-desktop.png)](preview/index.html)
 
@@ -15,7 +15,6 @@ A prévia tem escopo fixo. Em categoria × canal, **+USD 824,78 mi de volume**, 
 ## V2 · documentação histórica preservada
 
 
-**Quick overview (EN).** Live read-only SQL Server checks confirm the original annual totals and separate volume, mix and within-group unit revenue at category and category × channel levels. The aggregate-only HTML preview is not a Power BI capture. A real Power BI Desktop refresh verified the nine SQL/DAX controls: the original revenue-per-unit measure returns four decimals, while a separate Double diagnostic matches all 198 cells within the original tolerances. Raw differences are retained.
 
 [Dashboard screenshot](reports/01_powerbi_visao_executiva.png) · [SQL–DAX validation](reports/sql_dax_validation_report.md)
 

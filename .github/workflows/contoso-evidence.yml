@@ -14,4 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest discover -s scripts -p "test_*.py" -v
-      - run: python scripts/etapa06.py --out /tmp/contoso-reviewed --preview /tmp/contoso-preview.html
+      - name: Historical preview in a temporary directory
+        shell: bash
+        run: |
+          dir="$(mktemp -d)"
+          python scripts/etapa06.py --out "$dir/evidence" --preview "$dir/preview.html"
+          grep -q 'REFERÊNCIA HISTÓRICA V2' "$dir/preview.html"
+          test -s "$dir/evidence/portfolio_bridge.csv"
+          git diff --exit-code

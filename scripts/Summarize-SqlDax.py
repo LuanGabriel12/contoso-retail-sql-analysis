@@ -28,9 +28,10 @@ if __name__ == "__main__":
     cli.add_argument("original",type=Path)
     cli.add_argument("diagnostic",type=Path)
     cli.add_argument("out",type=Path)
+    cli.add_argument("--mode",choices=("double","variant_measure"),default="double")
     args=cli.parse_args()
     original,a=audit(args.original,"original")
-    diagnostic,b=audit(args.diagnostic,"double")
+    diagnostic,b=audit(args.diagnostic,args.mode)
     assert {(r["control"],r["entity"],r["metric"]) for r in a} == {(r["control"],r["entity"],r["metric"]) for r in b}
     assert all(r[5]==0 for r in diagnostic)
     assert all(r[5] == (33 if r[1]=="revenue_per_unit" else 0) for r in original)
@@ -38,7 +39,7 @@ if __name__ == "__main__":
     args.out.mkdir(parents=True,exist_ok=True)
     writecsv(args.out/"sql_dax_summary.csv",["mode","metric","cells","equal","within_tolerance","outside_tolerance","max_abs_difference","equal_if_sql_rounded_to_4_decimals"],original+diagnostic)
     fields=["control","entity","metric","sql_raw","dax_raw","dax_minus_sql","tolerance","status"]
-    for mode, rows in (("original",a),("double",b)):
+    for mode, rows in (("original",a),(args.mode,b)):
         public=[r for r in rows if r["control"][:2] in {"01","02","03","04","05","06"}]
         assert len(public)==108
         writecsv(args.out/f"sql_dax_{mode}_aggregates.csv",fields,([r[k] for k in fields] for r in public))
