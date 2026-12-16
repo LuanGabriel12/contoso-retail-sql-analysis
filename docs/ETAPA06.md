@@ -1,5 +1,7 @@
 # Etapa 06 · Receita de 2008 a 2009
 
+**Etapa 07.** A demonstração completa com áudio permanece privada. O que ela comprova e os testes ainda pendentes estão no [adendo da validação](../reports/etapa06/VALIDACAO.md#adendo-da-etapa-07-demonstração-privada-no-power-bi-desktop). O roteiro mais curto abaixo é apenas uma referência, não o vídeo entregue.
+
 ## O que os números sustentam
 
 A reexecução em SQL Server confirma a referência independente de V2 de 16.511.811 para 19.824.333 unidades (**+20,06%**) e de USD 4.111.233.534,6841 para USD 3.740.483.119,1823 (**−9,02% / −USD 370.750.415,5018**). Dividir as receitas pelas unidades dá USD 248,987439 para USD 188,681411 (**−24,22%**). No consolidado, a expansão de unidades representa +USD 824.776.369,5199 se mantida a receita média anterior; a variação da receita média representa −USD 1.195.526.785,0217. É uma decomposição de **dois termos**, sobre dados de referência V2. O termo de receita média incorpora a composição da rede; não é um efeito puro de preço ou de mix.
