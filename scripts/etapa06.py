@@ -46,14 +46,45 @@ def writecsv(path, fields, rows):
         t.writerow(fields);t.writerows(rows)
 
 
+EXPECTED = {
+    "01-total":{"all"}, "02-year":{"2007","2008","2009"},
+    "03-channel":CHANNELS, "04-category":CATS, "05-2008-online":{"all"},
+    "06-2009-store-computers":{"all"}, "07-top-store":5,
+    "08-bottom-store":5, "09-top-product":5,
+}
+
+
+def check_controls(rows):
+    keys = indexed(rows)
+    groups = defaultdict(set)
+    for control, entity in keys:
+        if control not in EXPECTED or not entity:
+            raise ValueError(f"Controle ou entidade inesperada: {control}/{entity}")
+        groups[control].add(entity)
+        for metric in FIELDS[2:]:
+            raw = keys[control, entity][metric]
+            if raw in ("", "NULL", "BLANK") or not D(raw).is_finite():
+                raise ValueError(f"Métrica ausente em {control}/{entity}: {metric}")
+    for control, expected in EXPECTED.items():
+        observed = groups[control]
+        if isinstance(expected, int):
+            if len(observed) != expected or not all(v.isdecimal() for v in observed):
+                raise ValueError(f"Ranking incompleto ou inválido: {control}")
+        elif expected != observed:
+            raise ValueError(f"Entidades divergentes em {control}: {expected ^ observed}")
+
+
 def live_data(path):
     rows = read(path/"reconciliation.txt", FIELDS)
+    check_controls(rows)
     annual = {int(r["entity"]):(D(r["revenue"]),D(r["cost"]),int(r["units"]))
               for r in rows if r["control"]=="02-year"}
-    for y,(r,_,q) in REF.items():
-        if y not in annual or abs(annual[y][0]-r)>D("0.0001") or annual[y][2]!=q:
+    for y,(r,c,q) in REF.items():
+        if y not in annual or abs(annual[y][0]-r)>D("0.0001") or abs(annual[y][1]-c)>D("0.0001") or annual[y][2]!=q:
             raise ValueError(f"Benchmark independente não confere: {y}: {annual.get(y)}")
     bridges = read(path/"bridge.txt", HEAD)
+    if {r["scope"] for r in bridges} != {"category","category_channel"}:
+        raise ValueError("Escopos inesperados ou ausentes.")
     results = {}
     for s in ("category","category_channel"):
         b = [r for r in bridges if r["scope"]==s]
@@ -61,6 +92,17 @@ def live_data(path):
         valid = {(c, "NULL") for c in CATS} if s=="category" else {(c,h) for c in CATS for h in CHANNELS}
         if not checked or not checked <= valid or len(checked)!=len(b):
             raise ValueError("Grupos ausentes, duplicados ou que não podem ser publicados.")
+        if {k[0] for k in checked} != CATS or (s=="category_channel" and {k[1] for k in checked} != CHANNELS):
+            raise ValueError("Cobertura incompleta de categorias ou canais.")
+        def num(x):
+            return D(0) if x in ("NULL","") else D(x)
+        for i, year in enumerate((2008,2009)):
+            if sum(num(row[f"r{i}"]) for row in b) != annual[year][0] or sum(num(row[f"q{i}"]) for row in b) != annual[year][2]:
+                raise ValueError(f"Totais incompatíveis em {s}, {year}.")
+        for row in b:
+            delta = num(row["r1"])-num(row["r0"])
+            if delta != D(row["observed_delta"]) or abs(sum(D(row[k]) for k in EFFECTS)-delta)>D("0.0001"):
+                raise ValueError("Variação incoerente por grupo.")
         ds = [sum(D(r[k]) for r in b) for k in EFFECTS]
         if abs(sum(ds)-(annual[2009][0]-annual[2008][0]))>D("0.0001"):
             raise ValueError("A ponte não fecha.")
@@ -139,7 +181,7 @@ def build(out, preview, live=None):
         for scope,values in data.items():
             extras+=waterfall("Categoria" if scope=="category" else "Categoria × canal",list(zip(label,values)))
         common=[r for r in bridges if r["scope"]=="category_channel"]
-        low=sorted(common,key=lambda r:D(r["observed_delta"]))[:6]
+        low=sorted((r for r in common if D(r["observed_delta"])<0),key=lambda r:D(r["observed_delta"]))[:6]
         extras+='<h3>Maiores quedas por categoria × canal</h3><ul>'+''.join(
             f'<li>{html.escape(r["category"])} · {html.escape(r["channel"])}: USD {cash_fmt(D(r["observed_delta"])/D(1_000_000))} mi</li>'
             for r in low)+'</ul>'
@@ -172,7 +214,6 @@ if __name__ == "__main__":
     parser.add_argument("--preview",type=Path,default=ROOT/"preview"/"index.html")
     parser.add_argument("--dax",type=Path,help="canonical DAX CSV; requires --live")
     opts=parser.parse_args()
-    build(opts.out,opts.preview,opts.live)
     if opts.dax:
         if not opts.live: parser.error("--dax requires --live")
         records=compare(opts.live/"reconciliation.txt",opts.dax,opts.live/"sql_dax_differences.csv")
@@ -180,3 +221,6 @@ if __name__ == "__main__":
               sum(r[-1] in {"missing_key","missing_metric","divergent"} for r in records))
         if any(r[-1] in {"missing_key","missing_metric","divergent"} for r in records):
             raise SystemExit(1)
+        check_controls(read(opts.live/"reconciliation.txt",FIELDS))
+        check_controls(read(opts.dax,FIELDS))
+    build(opts.out,opts.preview,opts.live)

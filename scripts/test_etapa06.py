@@ -70,5 +70,40 @@ class DecimalOracleTests(unittest.TestCase):
             self.assertEqual(statuses["01-total","revenue_per_unit"],(D("0.0000000000001"),"within_tolerance"))
             self.assertEqual(statuses["07-top-store","revenue"],(None,"missing_key"))
 
+class CoverageTests(unittest.TestCase):
+    def setUp(self):
+        from etapa06 import EXPECTED, check_controls
+        self.validate=check_controls
+        self.rows=[dict(zip(FIELDS,[k,str(v),"10","4","2","6","5","0.6"]))
+                   for k,group in EXPECTED.items()
+                   for v in (range(1,group+1) if isinstance(group,int) else group)]
+
+    def test_full(self):
+        self.assertEqual(len(self.rows),33)
+        self.validate(self.rows)
+
+    def test_missing_both(self):
+        with self.assertRaises(ValueError):
+            self.validate([r for r in self.rows if r["control"]!="05-2008-online"])
+
+    def test_short_rank(self):
+        with self.assertRaises(ValueError):self.validate(self.rows[:-1])
+
+    def test_empty(self):
+        with self.assertRaises(ValueError):self.validate([])
+
+    def test_blank_cost(self):
+        self.rows[0]["cost"]="BLANK"
+        with self.assertRaises(ValueError):self.validate(self.rows)
+
+    def test_duplicate(self):
+        with self.assertRaises(ValueError):self.validate(self.rows+self.rows[:1])
+
+    def test_case_insensitive_aliases(self):
+        import re
+        sql=(Path(__file__).resolve().parents[1]/"sql/etapa06/bridge_core.sql").read_text()
+        aliases=re.findall(r"AS (total_qty_[01]|Q[01])\b",sql,re.I)
+        self.assertEqual([a.lower() for a in aliases],["total_qty_0","total_qty_1"])
+
 if __name__ == "__main__":
     unittest.main()

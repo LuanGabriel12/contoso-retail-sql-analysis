@@ -1,42 +1,32 @@
-# Validação Etapa 06
+# Retomada da Etapa 06: evidência de execução
 
-**Estado: implementação e validação parcial.** A execução desta rodada não confirmou números novos de SQL Server nem DAX sobre ContosoRetailDW. As evidências da V2 foram preservadas e identificadas como históricas.
+## O que foi validado
 
-## Base e ferramentas
+- SQL Server **17.0.1000.7**, ContosoRetailDW, collation `SQL_Latin1_General_CP1_CI_AS`, login integrado local. Leitura com sqlcmd; nenhuma configuração, dado de origem ou projeto V2 foi alterado.
+- Revisão independente incorporada: corrigiu colisão de aliases sem distinção entre maiúsculas e minúsculas, passou a verificar os 33 controles/entidades e melhorou verificações de cobertura e fechamento. **17 testes Python**, **8 fixtures executadas no SQL Server**, **6 scripts verificados com ScriptDom**.
+- Quatro consultas executadas: auditoria de origem, ponte, finanças por grupo e reconciliação SQL. A etapa de reconciliação **SQL** produziu 33 linhas; a comparação de 198 valores só está fechada quando houver exportação DAX real e verificada.
+- Chrome 159 em 1280 × 900 e viewport 390 × 844: sem overflow de página, gráficos presentes, zero violações nas regras axe WCAG A/AA amostradas. É a **prévia HTML**, não a interface Power BI. PDF A4 de duas páginas, exportado dessa prévia.
 
-- Checkout principal local: `4b9f35edd3865bc747c78b46a93ac13f611e2293`, limpo ao iniciar. Nova worktree em `feat/contoso-revenue-bridge`, base pública `c12fce4e6340e28162199dfc29dbcd3bb0669cd6` (licença de código e resumo inglês em relação à cópia local). Nenhum arquivo da árvore V2 foi substituído.
-- Windows, Python 3.12.7 (binário 3.12.7150.1013), PowerShell 7.7, sqlcmd 17.0.1000.7 com ODBC Driver 18; Power BI Desktop Microsoft Store 2.160.1151.0 e SSMS 22 ScriptDom 18.0.56.2/gramática T-SQL 170.
-- A instância padrão `MSSQLSERVER` estava **Stopped**, inicialização manual. Tentativa de iniciar o serviço foi rejeitada por Windows (“Cannot open MSSQLSERVER service”). `sqlcmd` com autenticação integrada expirou. Não houve tentativa de restaurar o banco, alterar configuração do serviço ou expor a instância. Para retomar, iniciar o serviço autorizado no Windows e confirmar o banco; depois abrir a cópia local PBIP e atualizar o modelo.
-- A vistoria do diretório do projeto não encontrou cache, PBIX ou ABF populado para abrir em alternativa, nem sessão Tabular ativa. Power BI **instalado** não equivale a modelo carregado: DAX, recálculo, filtros, reset, marcas finais não foram verificados. As antigas imagens da V2 não são evidências desta etapa.
+## Validação financeira
 
-## Resultados desta execução
+- DimCurrency confirma chave 1 = USD; nenhuma outra moeda na janela. A fato e o join com as dimensões preservam 3.406.089 linhas/chaves distintas, total de vendas, custo e unidades; zero duplicatas no grão, zero nulos e valores não positivos nas métricas centrais.
+- `SalesAmount` e `TotalCost` são money com escala 4; `SalesQuantity` é int. Na janela de 2008/09, 571.680/477.808 linhas têm desconto positivo e 149.037/125.456 linhas têm devolução positiva, respectivamente. O faturamento usado é o registrado, sem subtrair devoluções novamente; esta apresentação não é relatório de receita líquida de devoluções.
+- Verificação de USD 0,01: nenhuma divergência observada na fórmula de desconto; 142.312 e 71.283 registros divergem de custo unitário × quantidade bruta nos anos 2008/09. Usamos o `TotalCost` registrado em vez de recalculá-lo.
+- Margem = (receita − custo) / receita: 56,87% → 56,57%, aproximadamente −0,31 ponto percentual. Receita média por unidade = receita / quantidade: USD 248,99 → USD 188,68. Um efeito unitário não prova mudança de preço, promoção ou causalidade.
 
-| Verificação | Resultado |
-|---|---|
-| Referência histórica e álgebra consolidada | Valores anuais V2 transcritos, médias/calculadora Decimal executadas. Δ USD −370.750.415,5018; volume +824.776.369,5199; receita média −1.195.526.785,0217. Esta última inclui mix. Não é teste da instância. |
-| Oráculo Decimal independente | **10/10**: volume puro, mix puro, unitário puro, entrada, saída, volume zero/negativo, cenário combinado, precisão, erro/ausência e delta baixo no comparador SQL/DAX, origem histórica corretamente marcada. |
-| Gramática T-SQL | **6/6** com Microsoft ScriptDom 170; expansão local de `:r` antes de analisar. Não substitui execução do SQL Server nem valida seu resultado numérico. |
-| Sintaxe PowerShell | `Check-Tsql.ps1` e `Export-Dax.ps1` passaram no parser do PowerShell. O adaptador ADOMD não foi executado sem sessão Tabular. |
-| Comparador SQL vs. DAX | Implementado e provado em fixture independente (diferenças brutas, tolerâncias e chaves ausentes). A comparação atual dos **6 recortes + 3 rankings** continua pendente por falta das duas exportações reais. |
-| Prévia HTML | Chrome 159.0.8154.60 em 1280×900 e viewport 390×844; presença da ponte e resumo, sem overflow horizontal de página, 0 violações axe nas regras WCAG 2/2.1 A/AA selecionadas. Não é inspeção de Power BI nem auditoria completa de acessibilidade. |
-| PDF executivo | 1 página A4 exportada do HTML no Chrome. Verificação de 1 página e presença de seções inicial e final via PyMuPDF. |
-| Gravação curta | **Pendente**: sem relatório Power BI carregado, não foi feita gravação que pudesse se passar por demo real. Roteiro de 90 segundos em [ETAPA06.md](../../docs/ETAPA06.md). |
+## Resultados (USD)
 
-## Revisão estática das três páginas do PBIP
+| Escopo | Volume | Mix | Receita por unidade | Novos/saídas/não positivos | Variação |
+|---|---:|---:|---:|---:|---:|
+| Categoria | +824.776.369,5199 | −465.047.079,8643 | −730.479.705,1574 | 0 | −370.750.415,5018 |
+| Categoria × canal | +824.776.369,5199 | −450.332.556,1797 | −745.194.228,8420 | 0 | −370.750.415,5018 |
 
-As coordenadas dos contêineres lidas no JSON caem dentro de 1280×720; rótulo legível, corte de texto e visual real não podem ser inferidos só da geometria.
+Todos os grupos fecham dentro de USD 0,0001. Os efeitos de granularidades diferentes são **alternativas**, não parcelas a somar. Priorize Home Appliances / Store (−USD 185,79 mi) e Cameras and camcorders / Store (−USD 131,41 mi). O canal Store caiu USD 297,25 mi; Online subiu USD 14,08 mi.
 
-| Página | Observado em definição | Alteração proposta depois do refresh |
-|---|---|---|
-| Visão Executiva | 13 visuais (5 cartões, 3 slicers, evolução mensal, canal, categoria, consolidado e cabeçalho). Slicers no topo compartilham visualmente o espaço do título. | Destacar “Receita em USD / unidades”, períodos iniciais e controle de limpar filtros. Inserir a ponte somente após reconciliar valores, explicitando escopo fixo ou conectando aos filtros. |
-| Produtos e Categorias | 12 visuais; margem por categoria, rankings, detalhamento e filtros. | Explicar a ponderação, distinguir Bottom de itens vendidos sem vendas, usar desempate explícito e ajustar largura dos nomes longos. |
-| Lojas, Canais e Períodos | 12 visuais; sazonalidade, top e bottom, sumarização por canal. | Separar tipos de loja/canal e meses ativos, usar datas ordenadas por chave, títulos com unidade e textos alternativos para gráficos. |
+## Pendências visual e DAX
 
-Antes de trocar o PBIP, atualizar, conferir o valor bruto, testar filtros isolados e combinados (2008 Online, 2009 Store Computers), voltar ao estado inicial e validar rótulos/contraste/foco no Desktop. A ponte HTML tem escopo fixo claramente declarado e vem de agregados já publicados, não de capturas anteriores. Não faça Publish to web.
+O fluxo de validação financeira foi executado em SQL Server. Nenhuma comparação DAX, atualização do PBIP, teste de filtros Power BI ou vídeo de demonstração é apresentada como concluída até que a respectiva execução seja observada. O PBIP V2 é preservado. A [metodologia](../../docs/ETAPA06.md) inclui comandos, critérios e roteiro da demonstração.
 
-## Arquivos
+## Evidências portáteis
 
-- [SQL T-SQL](../../sql/etapa06/): auditoria de esquema/qualidade, controles, desempenho anual por categoria e canal, ponte aditiva e regressão sintética.
-- [Consulta DAX](../../powerbi/etapa06/reconciliation.dax) e [exportador localhost](../../scripts/Export-Dax.ps1).
-- [Prévia](../../preview/index.html), [PDF de 1 página](resumo-executivo.pdf), [captura HTML em Chrome](preview-desktop.png), [anual histórico](annual.csv), [ponte histórica](portfolio_bridge.csv).
-- [Roteiro e instruções](../../docs/ETAPA06.md), [oráculo/testes](../../scripts/test_etapa06.py), [workflow](../../.github/workflows/contoso-evidence.yml). O workflow usa dados sintéticos: não requer a base de dados nem o Power BI.
+[Anual](annual.csv) · [Dois efeitos consolidados](portfolio_bridge.csv) · [Escopos](bridge_scopes.csv) · [Grupos](category_channel_bridge.csv) · [Finanças por grupo](group_finance.csv) · [HTML](../../preview/index.html) · [PDF](resumo-executivo.pdf) · [Chrome](preview-desktop.png). Nenhum dado de cliente, linha transacional ou detalhe local acompanha estas evidências.

@@ -2,13 +2,13 @@
 
 ## O que os números sustentam
 
-A referência independente de V2 é de 16.511.811 para 19.824.333 unidades (**+20,06%**) e de USD 4.111.233.534,6841 para USD 3.740.483.119,1823 (**−9,02% / −USD 370.750.415,5018**). Dividir as receitas pelas unidades dá USD 248,987439 para USD 188,681411 (**−24,22%**). No consolidado, a expansão de unidades representa +USD 824.776.369,5199 se mantida a receita média anterior; a variação da receita média representa −USD 1.195.526.785,0217. É uma decomposição de **dois termos**, sobre dados de referência V2. O termo de receita média incorpora a composição da rede; não é um efeito puro de preço ou de mix.
+A reexecução em SQL Server confirma a referência independente de V2 de 16.511.811 para 19.824.333 unidades (**+20,06%**) e de USD 4.111.233.534,6841 para USD 3.740.483.119,1823 (**−9,02% / −USD 370.750.415,5018**). Dividir as receitas pelas unidades dá USD 248,987439 para USD 188,681411 (**−24,22%**). No consolidado, a expansão de unidades representa +USD 824.776.369,5199 se mantida a receita média anterior; a variação da receita média representa −USD 1.195.526.785,0217. É uma decomposição de **dois termos**, sobre dados de referência V2. O termo de receita média incorpora a composição da rede; não é um efeito puro de preço ou de mix.
 
-O relatório histórico aponta *Cell phones* e *Games and Toys* para investigar a concentração em produtos de menor receita unitária e *Home Appliances* e *Cameras and camcorders* para investigar perda de receita por unidade. O consolidado histórico também mostra *Online* crescendo de USD 937,07 mi em 2008 para USD 951,15 mi em 2009. Isso é contexto, não uma ordenação nova. Para priorizar ação, compare as oito categorias e os quatro canais na mesma janela e ordene as quedas em USD e as contribuições em pontos de margem. Não atribua a queda a promoções ou novos preços sem estoque, exposição ao tratamento e séries de preço/condições comerciais.
+O relatório histórico aponta *Cell phones* e *Games and Toys* para investigar a concentração em produtos de menor receita unitária e *Home Appliances* e *Cameras and camcorders* para investigar perda de receita por unidade. O consolidado histórico também mostra *Online* crescendo de USD 937,07 mi em 2008 para USD 951,15 mi em 2009. A ordenação da nova execução aponta Home Appliances / Store (−USD 185,79 mi) e Cameras and camcorders / Store (−USD 131,41 mi) como as duas maiores quedas em categoria × canal. Para priorizar ação, compare as oito categorias e os quatro canais na mesma janela e ordene as quedas em USD e as contribuições em pontos de margem. Não atribua a queda a promoções ou novos preços sem estoque, exposição ao tratamento e séries de preço/condições comerciais.
 
 **Recomendações:** (1) medir participação das faixas de SKU, receita por unidade e margem em celulares/brinquedos para separar crescimento de volume de crescimento rentável; pedir SKU × semana × canal, descontos, devoluções e custo real; (2) medir preço realizado e disponibilidade por categoria × canal em eletrodomésticos/câmeras, usando Computers, demais categorias e canais como comparação; pedir calendário promocional, disponibilidade, mudanças de sortimento e exposição. Monitorar margem comercial ponderada e devoluções, não apenas receita.
 
-[Prévia HTML de escopo fixo](../preview/index.html) · [Resumo executivo de uma página](../reports/etapa06/resumo-executivo.pdf) · [Status de validação](../reports/etapa06/VALIDACAO.md).
+[Prévia HTML de escopo fixo](../preview/index.html) · [Resumo executivo em PDF](../reports/etapa06/resumo-executivo.pdf) · [Status de validação](../reports/etapa06/VALIDACAO.md).
 
 ## Reproduzir com o banco local
 
@@ -16,13 +16,13 @@ Requer ContosoRetailDW restaurado de fonte autorizada ([download oficial Microso
 
 ```powershell
 New-Item -ItemType Directory -Force .local-contoso | Out-Null
-$opts = @('-S','localhost','-E','-C','-d','ContosoRetailDW','-b','-f','65001')
+$opts = @('-S','localhost','-E','-C','-d','ContosoRetailDW','-b','-f','65001','-r1')
 $sqlsets = @{
     'bridge_data.sql'='bridge'; 'category_channel.sql'='category_channel'
     'reconciliation.sql'='reconciliation'; 'source_audit.sql'='source_audit'
 }
 foreach ($sql in $sqlsets.Keys) {
-    sqlcmd @opts -h -1 -W -s '|' -i "sql/etapa06/$sql" -o ".local-contoso/$($sqlsets[$sql]).txt"
+    sqlcmd @opts -h -1 -W -s '|' -i "sql/etapa06/$sql" > ".local-contoso/$($sqlsets[$sql]).txt" 2> ".local-contoso/$($sqlsets[$sql]).log"
     if ($LASTEXITCODE) { throw "Query failed: $sql" }
 }
 sqlcmd -S localhost -E -C -d tempdb -b -i sql/etapa06/bridge_tests.sql
@@ -31,6 +31,8 @@ python scripts/etapa06.py --live .local-contoso --out .local-contoso/agregados -
 ```
 
 A opção `-C` é apenas para a instância local demonstrativa e seu certificado; em outra instância use a política TLS aprovada. Não inclua caminhos, servidor privado, backup e senha em arquivos compartilháveis. Sem banco, `python scripts/etapa06.py` gera a prévia histórica e dois CSVs limitados aos totais anuais já publicados. Os resultados SQL locais de rankings ficam fora do material público; revise e publique apenas agregados autorizados.
+
+O PowerShell 7 separa dados de mensagens com -r1 e o redirecionamento de stderr. Confira os arquivos .log; avisos de valores nulos nas somas condicionais da ponte são esperados. O parser rejeita linhas de dados malformadas.
 
 ### Granularidade e precisão
 
