@@ -74,6 +74,20 @@ def check_controls(rows):
             raise ValueError(f"Entidades divergentes em {control}: {expected ^ observed}")
 
 
+
+
+def rank_order(rows):
+    """Rank selected entities by raw revenue then numeric key, not output order."""
+    groups = ("07-top-store", "08-bottom-store", "09-top-product")
+    return {
+        group: tuple(r["entity"] for r in sorted(
+            (row for row in rows if row["control"] == group),
+            key=lambda row: (D(row["revenue"]) * (1 if group == "08-bottom-store" else -1),
+                             int(row["entity"]))))
+        for group in groups
+    }
+
+
 def live_data(path):
     rows = read(path/"reconciliation.txt", FIELDS)
     check_controls(rows)
@@ -189,7 +203,7 @@ def build(out, preview, live=None):
         extras='<p class="callout"><strong>Pendente:</strong> ponte por categoria e por categoria × canal, ordenação comprovada e reconciliação atual SQL/DAX. Não inferimos efeitos por grupo a partir dos números anuais.</p>'
     change=(r1-r0)/r0*100; units=(D(q1)/q0-1)*100; unitp=((r1/q1)/(r0/q0)-1)*100
     template='''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contoso · Receita 2008–2009</title><style>
-    *{box-sizing:border-box} body{margin:0;background:#f1f5f4;color:#163046;font:16px/1.55 system-ui,sans-serif} main{max-width:1000px;margin:auto;padding:26px 20px} h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.04;margin:.2em 0}.eyebrow{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:#076b4d} .summary{max-width:72ch} .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpis article,section{background:#fff;border:1px solid #c6d9dd;border-radius:12px;padding:18px;margin:8px 0}.kpis b{display:block;font-size:1.6rem}.kpis small,footer{color:#405b6e}.origin{padding:8px 12px;background:#dceee7;border-left:4px solid #067558}.callout{padding:.75em;background:#fff3e3;border-left:4px solid #955b1f} figure{margin:0} figcaption{font-weight:650} svg{width:100%;height:auto;fill:#163046;font-family:system-ui,sans-serif} a{color:#005e65}@media(max-width:565px){.kpis{grid-template-columns:1fr}.kpis article{margin:0}}@media print{body{background:#fff;font-size:12px;line-height:1.4}h1{font-size:2.3rem}h2{font-size:1.2rem;margin:.4em 0}.eyebrow{margin:0}main{padding:0}.kpis{grid-template-columns:repeat(3,1fr)} .kpis article,section{padding:8px 10px;margin:4px 0}.kpis b{font-size:1.16rem}section{break-inside:avoid} svg{max-height:140px}}</style></head><body><main>
+    *{box-sizing:border-box} body{margin:0;background:#f1f5f4;color:#163046;font:16px/1.55 system-ui,sans-serif} main{max-width:1000px;margin:auto;padding:26px 20px} h1{font-size:clamp(2.1rem,6vw,4rem);line-height:1.04;margin:.2em 0}.eyebrow{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:#076b4d} .summary{max-width:72ch} .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kpis article,section{background:#fff;border:1px solid #c6d9dd;border-radius:12px;padding:18px;margin:8px 0}.kpis b{display:block;font-size:1.6rem}.kpis small,footer{color:#405b6e}.origin{padding:8px 12px;background:#dceee7;border-left:4px solid #067558}.callout{padding:.75em;background:#fff3e3;border-left:4px solid #955b1f} figure{margin:0} figcaption{font-weight:650} svg{width:100%;height:auto;fill:#163046;font-family:system-ui,sans-serif} a{color:#005e65}@media(max-width:565px){.kpis{grid-template-columns:1fr}.kpis article{margin:0}}@media print{body{background:#fff;font-size:12px;line-height:1.4}h1{font-size:2.3rem}h2{font-size:1.2rem;margin:.4em 0}.eyebrow{margin:0}main{padding:0}.kpis{grid-template-columns:repeat(3,1fr)} .kpis article,section{padding:8px 10px;margin:4px 0}.kpis b{font-size:1.16rem}section{break-inside:avoid} svg{max-height:98px} ul{columns:2;margin:.25em 0} .summary{max-width:none}}</style></head><body><main>
     <p class="eyebrow">CONTOSO RETAIL ANALYTICS / NOTA EXECUTIVA</p><h1>Mais unidades,<br>menos receita</h1>
     <p class="origin">@@origin@@</p>
     <p class="summary">Em 2009, a Contoso ganhou volume, mas a receita média por unidade caiu de <strong>USD @@p0@@</strong> para <strong>USD @@p1@@</strong>. A queda unitária superou o ganho de volume. A margem ponderada passou de @@m0@@% para @@m1@@%.</p>
@@ -221,6 +235,13 @@ if __name__ == "__main__":
               sum(r[-1] in {"missing_key","missing_metric","divergent"} for r in records))
         if any(r[-1] in {"missing_key","missing_metric","divergent"} for r in records):
             raise SystemExit(1)
-        check_controls(read(opts.live/"reconciliation.txt",FIELDS))
-        check_controls(read(opts.dax,FIELDS))
+        sql_rows = read(opts.live/"reconciliation.txt",FIELDS)
+        dax_rows = read(opts.dax,FIELDS)
+        check_controls(sql_rows)
+        check_controls(dax_rows)
+        sql_rank,dax_rank = rank_order(sql_rows),rank_order(dax_rows)
+        for group, ids in sql_rank.items():
+            print("SQL/DAX ranking:",group,"order matches:",ids == dax_rank[group])
+        if sql_rank != dax_rank:
+            raise SystemExit("SQL/DAX raw revenue rank order diverges")
     build(opts.out,opts.preview,opts.live)
