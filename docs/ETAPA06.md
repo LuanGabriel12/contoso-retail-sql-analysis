@@ -65,3 +65,14 @@ Ordem da sequência: volume mantendo mix e receita/unidade de 2008; mix no volum
 3. **Como o contexto de filtros é controlado?** A consulta DAX aplica explicitamente 2007–2009 e filtros combinados, usando medidas existentes da estrela. Para rankings, desempate determinístico pela chave. A prévia HTML tem escopo fixo e não simula interação PBI.
 4. **Como a ponte pode fechar com mais unidades e menos receita?** No consolidado histórico, o ganho de USD 824,78 mi ficou abaixo do efeito médio unitário de −USD 1.195,53 mi. No T-SQL os grupos comuns separam mix do unitário e a diferença dos grupos fora do comum fecha o resíduo.
 5. **Isso demonstra que uma promoção derrubou a receita?** Não. O valor unitário pode variar pelo mix de produtos, desconto, disponibilidade ou canal. Teste hipóteses com níveis granulares e, para causalidade, comparação controlada de exposição e desfecho; não credite mudanças sem esses dados.
+
+
+### Diagnóstico de precisão executado no Desktop
+
+Na exportação das medidas originais, a média por unidade veio em quatro casas decimais e excedeu a tolerância de 10⁻⁹ em 33 linhas. Não altere a tolerância: preserve o CSV de diferenças bruto. Exporte novamente com o mesmo comando do passo 2, acrescido de `-PrecisionDiagnostic` e use outro caminho em `-OutputCsv`. O diagnóstico recalcula no motor Tabular apenas o quociente, convertendo as duas medidas base para Double antes de DIVIDE. Rode a comparação com esse novo CSV e preserve o resultado separado. Com ambas as comparações, use:
+
+```powershell
+python scripts/Summarize-SqlDax.py .local-contoso/diff-original.csv .local-contoso/diff-precision.csv reports/etapa06
+```
+
+O comparador escreve `sql_dax_differences.csv` em cada execução, inclusive se a comparação original retornar código 1 por divergência de precisão; copie cada execução para o arquivo correspondente antes da próxima. O diagnóstico não reescreve o PBIP nem oculta diferenças do relatório.

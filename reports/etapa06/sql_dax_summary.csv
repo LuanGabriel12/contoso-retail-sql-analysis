@@ -1,0 +1,13 @@
+mode,metric,cells,equal,within_tolerance,outside_tolerance,max_abs_difference,equal_if_sql_rounded_to_4_decimals
+original,revenue,33,33,0,0,0.0000,
+original,cost,33,33,0,0,0.0000,
+original,units,33,33,0,0,0,
+original,profit,33,33,0,0,0.0000,
+original,revenue_per_unit,33,0,0,33,0.000048775367,33
+original,weighted_margin,33,0,33,0,4.926E-13,
+double,revenue,33,33,0,0,0.0000,
+double,cost,33,33,0,0,0.0000,
+double,units,33,33,0,0,0,
+double,profit,33,33,0,0,0.0000,
+double,revenue_per_unit,33,3,30,0,5E-13,
+double,weighted_margin,33,0,33,0,4.926E-13,

@@ -4,7 +4,7 @@
 
 - SQL Server **17.0.1000.7**, ContosoRetailDW, collation `SQL_Latin1_General_CP1_CI_AS`, login integrado local. Leitura com sqlcmd; nenhuma configuração, dado de origem ou projeto V2 foi alterado.
 - Revisão independente incorporada: corrigiu colisão de aliases sem distinção entre maiúsculas e minúsculas, passou a verificar os 33 controles/entidades e melhorou verificações de cobertura e fechamento. **17 testes Python**, **8 fixtures executadas no SQL Server**, **6 scripts verificados com ScriptDom**.
-- Quatro consultas executadas: auditoria de origem, ponte, finanças por grupo e reconciliação SQL. A etapa de reconciliação **SQL** produziu 33 linhas; a comparação de 198 valores só está fechada quando houver exportação DAX real e verificada.
+- Quatro consultas executadas: auditoria de origem, ponte, finanças por grupo e reconciliação SQL. A etapa de reconciliação **SQL** produziu 33 linhas, detalhadas abaixo na comparação das 198 células SQL/DAX.
 - Chrome 159 em 1280 × 900 e viewport 390 × 844: sem overflow de página, gráficos presentes, zero violações nas regras axe WCAG A/AA amostradas. É a **prévia HTML**, não a interface Power BI. PDF A4 de uma página, exportado dessa prévia.
 
 ## Validação financeira
@@ -23,9 +23,22 @@
 
 Todos os grupos fecham dentro de USD 0,0001. Os efeitos de granularidades diferentes são **alternativas**, não parcelas a somar. Priorize Home Appliances / Store (−USD 185,79 mi) e Cameras and camcorders / Store (−USD 131,41 mi). O canal Store caiu USD 297,25 mi; Online subiu USD 14,08 mi.
 
-## Pendências visual e DAX
+## Reconciliação real com Power BI Desktop
 
-O fluxo de validação financeira foi executado em SQL Server. Nenhuma comparação DAX, atualização do PBIP, teste de filtros Power BI ou vídeo de demonstração é apresentada como concluída até que a respectiva execução seja observada. O PBIP V2 é preservado. A [metodologia](../../docs/ETAPA06.md) inclui comandos, critérios e roteiro da demonstração.
+A cópia isolada do PBIP foi atualizada no Power BI Desktop 2.160.1151.0. O modelo Tabular retornou 3.406.089 linhas na fato. O exportador ADOMD em localhost consultou as medidas originais; depois executou uma segunda consulta de diagnóstico no mesmo motor. Não alteramos medidas da V2 nem aumentamos tolerâncias.
+
+| Execução | Linhas / células | Iguais | Dentro da tolerância, não iguais | Fora da tolerância |
+|---|---:|---:|---:|---:|
+| Medidas originais | 33 / 198 | 132 | 33 | 33 |
+| Diagnóstico com divisão Double | 33 / 198 | 135 | 63 | 0 |
+
+Os seis recortes e as três listas têm as mesmas entidades. Os três rankings também mantêm a mesma ordem por receita bruta e chave, conferida no diagnóstico. Receita, custo, lucro e unidades tiveram diferença **exatamente zero** nas duas rodadas. As divergências da medida original ocorrem só em receita/unidade: **33/33** iguais ao SQL arredondado em quatro casas; o maior delta absoluto é **USD 0,000048775367**. Por exemplo, no total, SQL 232,812301427283 e DAX 232,8123. No diagnóstico, a expressão DAX DIVIDE converte as medidas base para Double antes da divisão; o maior delta foi USD 0,0000000000005. O máximo da margem foi 0,0000000000004926, dentro da tolerância original.
+
+[Resumo agregado das 198 células](sql_dax_summary.csv) · [108 valores brutos agregados (medidas originais)](sql_dax_original_aggregates.csv) · [108 valores brutos agregados (diagnóstico)](sql_dax_double_aggregates.csv). Os valores dos rankings por loja/SKU não acompanham o material público.
+
+## Validação visual e pendências
+
+O Power BI Desktop exibiu a Visão Executiva com o modelo carregado. Os gráficos da ponte são da **prévia HTML**, não foram acrescentados ao PBIP V2. Não declaramos validação de todas as interações, mudanças visuais nas três páginas ou gravação de 90 segundos. Confira o roteiro e a lista de testes em [ETAPA06.md](../../docs/ETAPA06.md).
 
 ## Evidências portáteis
 

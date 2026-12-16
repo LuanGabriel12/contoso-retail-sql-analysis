@@ -2,7 +2,8 @@ param(
  [Parameter(Mandatory)][ValidateRange(1,65535)][int]$Port,
  [Parameter(Mandatory)][string]$AdomdDll,
  [Parameter(Mandatory)][string]$OutputCsv,
- [string]$Catalog
+ [string]$Catalog,
+ [switch]$PrecisionDiagnostic
 )
 # Connects only to an already-running Power BI Desktop engine on loopback. No refresh, write or publish.
 $ErrorActionPreference='Stop'
@@ -15,6 +16,11 @@ try {
  $connection.Open()
  $query=$connection.CreateCommand()
  $query.CommandText=Get-Content (Join-Path $PSScriptRoot '../powerbi/etapa06/reconciliation.dax') -Encoding utf8 -Raw
+ if($PrecisionDiagnostic) {
+   # Recompute only the ratio directly from matching base measures as a double.
+   # This is separate from the value serialized from the existing model measure.
+   $query.CommandText=$query.CommandText.Replace('[Receita por Unidade]','DIVIDE(CONVERT([Vendas Totais], DOUBLE), CONVERT([Unidades Vendidas], DOUBLE))')
+ }
  $reader=$query.ExecuteReader()
  try {
    $rows=while($reader.Read()){

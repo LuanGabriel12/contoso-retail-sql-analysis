@@ -1,0 +1,109 @@
+control,entity,metric,sql_raw,dax_raw,dax_minus_sql,tolerance,status
+01-total,all,revenue,12413657608.8876,12413657608.8876,0.0000,0.0001,equal
+01-total,all,cost,5364896601.7800,5364896601.78,0.0000,0.0001,equal
+01-total,all,profit,7048761007.1076,7048761007.1076,0.0000,0.0001,equal
+01-total,all,units,53320454,53320454,0,0,equal
+01-total,all,revenue_per_unit,232.812301427283,232.81230142728342,4.2E-13,1E-9,within_tolerance
+01-total,all,weighted_margin,.567823056603,0.5678230566034796,4.796E-13,1E-10,within_tolerance
+02-year,2007,revenue,4561940955.0212,4561940955.0212,0.0000,0.0001,equal
+02-year,2007,cost,1966906968.8100,1966906968.81,0.0000,0.0001,equal
+02-year,2007,profit,2595033986.2112,2595033986.2112,0.0000,0.0001,equal
+02-year,2007,units,16984310,16984310,0,0,equal
+02-year,2007,revenue_per_unit,268.597367512793,268.5973675127927,-3E-13,1E-9,within_tolerance
+02-year,2007,weighted_margin,.568844273040,0.568844273040167,1.67E-13,1E-10,within_tolerance
+02-year,2008,revenue,4111233534.6841,4111233534.6841,0.0000,0.0001,equal
+02-year,2008,cost,1773348839.6200,1773348839.62,0.0000,0.0001,equal
+02-year,2008,profit,2337884695.0641,2337884695.0641,0.0000,0.0001,equal
+02-year,2008,units,16511811,16511811,0,0,equal
+02-year,2008,revenue_per_unit,248.987439032829,248.9874390328293,3E-13,1E-9,within_tolerance
+02-year,2008,weighted_margin,.568657721664,0.568657721664488,4.88E-13,1E-10,within_tolerance
+02-year,2009,revenue,3740483119.1823,3740483119.1823,0.0000,0.0001,equal
+02-year,2009,cost,1624640793.3500,1624640793.35,0.0000,0.0001,equal
+02-year,2009,profit,2115842325.8323,2115842325.8323,0.0000,0.0001,equal
+02-year,2009,units,19824333,19824333,0,0,equal
+02-year,2009,revenue_per_unit,188.681410828919,188.68141082891918,1.8E-13,1E-9,within_tolerance
+02-year,2009,weighted_margin,.565660172340,0.5656601723402084,2.084E-13,1E-10,within_tolerance
+03-channel,Catalog,revenue,1078007547.2267,1078007547.2267,0.0000,0.0001,equal
+03-channel,Catalog,cost,465463702.6800,465463702.68,0.0000,0.0001,equal
+03-channel,Catalog,profit,612543844.5467,612543844.5467,0.0000,0.0001,equal
+03-channel,Catalog,units,4454373,4454373,0,0,equal
+03-channel,Catalog,revenue_per_unit,242.011063560842,242.01106356084236,3.6E-13,1E-9,within_tolerance
+03-channel,Catalog,weighted_margin,.568218512127,0.5682185121268774,-1.226E-13,1E-10,within_tolerance
+03-channel,Online,revenue,2677599035.0748,2677599035.0748,0.0000,0.0001,equal
+03-channel,Online,cost,1163294363.1300,1163294363.13,0.0000,0.0001,equal
+03-channel,Online,profit,1514304671.9448,1514304671.9448,0.0000,0.0001,equal
+03-channel,Online,units,12506063,12506063,0,0,equal
+03-channel,Online,revenue_per_unit,214.104073766045,214.1040737660445,-5E-13,1E-9,within_tolerance
+03-channel,Online,weighted_margin,.565545719172,0.5655457191716896,-3.104E-13,1E-10,within_tolerance
+03-channel,Reseller,revenue,1715197831.4421,1715197831.4421,0.0000,0.0001,equal
+03-channel,Reseller,cost,743558867.3400,743558867.34,0.0000,0.0001,equal
+03-channel,Reseller,profit,971638964.1021,971638964.1021,0.0000,0.0001,equal
+03-channel,Reseller,units,7270570,7270570,0,0,equal
+03-channel,Reseller,revenue_per_unit,235.909678531683,235.90967853168323,2.3E-13,1E-9,within_tolerance
+03-channel,Reseller,weighted_margin,.566487985404,0.5664879854035074,-4.926E-13,1E-10,within_tolerance
+03-channel,Store,revenue,6942853195.1440,6942853195.144,0.0000,0.0001,equal
+03-channel,Store,cost,2992579668.6300,2992579668.63,0.0000,0.0001,equal
+03-channel,Store,profit,3950273526.5140,3950273526.514,0.0000,0.0001,equal
+03-channel,Store,units,29089448,29089448,0,0,equal
+03-channel,Store,revenue_per_unit,238.672565912698,238.67256591269796,-4E-14,1E-9,within_tolerance
+03-channel,Store,weighted_margin,.568969761492,0.5689697614918485,-1.515E-13,1E-10,within_tolerance
+04-category,Audio,revenue,151614364.3109,151614364.3109,0.0000,0.0001,equal
+04-category,Audio,cost,64875538.3100,64875538.31,0.0000,0.0001,equal
+04-category,Audio,profit,86738826.0009,86738826.0009,0.0000,0.0001,equal
+04-category,Audio,units,1353298,1353298,0,0,equal
+04-category,Audio,revenue_per_unit,112.033243462194,112.03324346219384,-1.6E-13,1E-9,within_tolerance
+04-category,Audio,weighted_margin,.572101636907,0.572101636907131,1.31E-13,1E-10,within_tolerance
+04-category,Cameras and camcorders,revenue,2562023774.0606,2562023774.0606,0.0000,0.0001,equal
+04-category,Cameras and camcorders,cost,1025068564.3100,1025068564.31,0.0000,0.0001,equal
+04-category,Cameras and camcorders,profit,1536955209.7506,1536955209.7506,0.0000,0.0001,equal
+04-category,Cameras and camcorders,units,6551189,6551189,0,0,equal
+04-category,Cameras and camcorders,revenue_per_unit,391.077676748541,391.07767674854136,3.6E-13,1E-9,within_tolerance
+04-category,Cameras and camcorders,weighted_margin,.599898886697,0.5998988866971561,1.561E-13,1E-10,within_tolerance
+04-category,Cell phones,revenue,892233264.2984,892233264.2984,0.0000,0.0001,equal
+04-category,Cell phones,cost,395577197.1700,395577197.17,0.0000,0.0001,equal
+04-category,Cell phones,profit,496656067.1284,496656067.1284,0.0000,0.0001,equal
+04-category,Cell phones,units,13459636,13459636,0,0,equal
+04-category,Cell phones,revenue_per_unit,66.289553766417,66.28955376641687,-1.3E-13,1E-9,within_tolerance
+04-category,Cell phones,weighted_margin,.556643746654,0.5566437466540112,1.12E-14,1E-10,within_tolerance
+04-category,Computers,revenue,3209427141.4172,3209427141.4172,0.0000,0.0001,equal
+04-category,Computers,cost,1384267233.4600,1384267233.46,0.0000,0.0001,equal
+04-category,Computers,profit,1825159907.9572,1825159907.9572,0.0000,0.0001,equal
+04-category,Computers,units,10563676,10563676,0,0,equal
+04-category,Computers,revenue_per_unit,303.817264124458,303.8172641244582,2E-13,1E-9,within_tolerance
+04-category,Computers,weighted_margin,.568687129365,0.5686871293645435,-4.565E-13,1E-10,within_tolerance
+04-category,Games and Toys,revenue,149696456.8642,149696456.8642,0.0000,0.0001,equal
+04-category,Games and Toys,cost,69236939.1600,69236939.16,0.0000,0.0001,equal
+04-category,Games and Toys,profit,80459517.7042,80459517.7042,0.0000,0.0001,equal
+04-category,Games and Toys,units,6040572,6040572,0,0,equal
+04-category,Games and Toys,revenue_per_unit,24.781834711051,24.781834711050543,-4.57E-13,1E-9,within_tolerance
+04-category,Games and Toys,weighted_margin,.537484449463,0.5374844494628913,-1.087E-13,1E-10,within_tolerance
+04-category,Home Appliances,revenue,3922736787.1910,3922736787.191,0.0000,0.0001,equal
+04-category,Home Appliances,cost,1743252182.2300,1743252182.23,0.0000,0.0001,equal
+04-category,Home Appliances,profit,2179484604.9610,2179484604.961,0.0000,0.0001,equal
+04-category,Home Appliances,units,10379472,10379472,0,0,equal
+04-category,Home Appliances,revenue_per_unit,377.932209575882,377.9322095758821,1E-13,1E-9,within_tolerance
+04-category,Home Appliances,weighted_margin,.555603070815,0.555603070814672,-3.28E-13,1E-10,within_tolerance
+04-category,"Music, Movies and Audio Books",revenue,165804705.9811,165804705.9811,0.0000,0.0001,equal
+04-category,"Music, Movies and Audio Books",cost,64933881.7100,64933881.71,0.0000,0.0001,equal
+04-category,"Music, Movies and Audio Books",profit,100870824.2711,100870824.2711,0.0000,0.0001,equal
+04-category,"Music, Movies and Audio Books",units,1523415,1523415,0,0,equal
+04-category,"Music, Movies and Audio Books",revenue_per_unit,108.837517013486,108.83751701348615,1.5E-13,1E-9,within_tolerance
+04-category,"Music, Movies and Audio Books",weighted_margin,.608371298476,0.6083712984756791,-3.209E-13,1E-10,within_tolerance
+04-category,TV and Video,revenue,1360121114.7642,1360121114.7642,0.0000,0.0001,equal
+04-category,TV and Video,cost,617685065.4300,617685065.43,0.0000,0.0001,equal
+04-category,TV and Video,profit,742436049.3342,742436049.3342,0.0000,0.0001,equal
+04-category,TV and Video,units,3449196,3449196,0,0,equal
+04-category,TV and Video,revenue_per_unit,394.329900291024,394.32990029102433,3.3E-13,1E-9,within_tolerance
+04-category,TV and Video,weighted_margin,.545860248235,0.5458602482345213,-4.787E-13,1E-10,within_tolerance
+05-2008-online,all,revenue,937069110.9298,937069110.9298,0.0000,0.0001,equal
+05-2008-online,all,cost,406631362.1600,406631362.16,0.0000,0.0001,equal
+05-2008-online,all,profit,530437748.7698,530437748.7698,0.0000,0.0001,equal
+05-2008-online,all,units,3942776,3942776,0,0,equal
+05-2008-online,all,revenue_per_unit,237.667346795709,237.66734679570942,4.2E-13,1E-9,within_tolerance
+05-2008-online,all,weighted_margin,.566060435226,0.566060435226039,3.9E-14,1E-10,within_tolerance
+06-2009-store-computers,all,revenue,617083601.3369,617083601.3369,0.0000,0.0001,equal
+06-2009-store-computers,all,cost,267484833.9600,267484833.96,0.0000,0.0001,equal
+06-2009-store-computers,all,profit,349598767.3769,349598767.3769,0.0000,0.0001,equal
+06-2009-store-computers,all,units,2099168,2099168,0,0,equal
+06-2009-store-computers,all,revenue_per_unit,293.965800420405,293.96580042040466,-3.4E-13,1E-9,within_tolerance
+06-2009-store-computers,all,weighted_margin,.566533880692,0.5665338806921799,1.799E-13,1E-10,within_tolerance
