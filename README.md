@@ -2,7 +2,7 @@
 
 **Por que a receita caiu com mais unidades?** Na reexecução em SQL Server, de 2008 para 2009 as unidades cresceram **20,06%**, mas a receita média por unidade caiu **24,22%** (de USD 248,99 para 188,68); o faturamento caiu **USD 370,75 milhões (−9,02%)**. O ganho de volume não compensou a redução da média unitária. Essa média carrega mix e preços realizados: não demonstra que uma promoção ou corte de preço causou a queda.
 
-**Por onde começar** · [Resumo executivo em PDF](reports/etapa06/resumo-executivo.pdf) · [Comparação SQL e DAX](reports/etapa06/variant_measure/summary_original_and_variant.csv)
+**Por onde começar** · [Resumo executivo em PDF](reports/etapa06/resumo-executivo.pdf) · [Comparação SQL e DAX](reports/etapa06/variant_measure/summary_original_and_variant.csv) · [Como reproduzir a cascata no Power BI Desktop](docs/ETAPA06.md#variante-local-do-power-bi-desktop-sem-substituir-a-v2)
 
 Na decomposição contábil por **categoria × canal** (rede inteira), volume: **+USD 824,78 mi**; mix: **−USD 450,33 mi**; receita por unidade dentro dos grupos: **−USD 745,19 mi**. Eu investigaria primeiro eletrodomésticos e câmeras nas lojas físicas: juntas, as duas categorias perderam USD 317,20 mi, enquanto as outras seis compensaram USD 19,95 mi líquidos.
 
@@ -12,7 +12,7 @@ Na decomposição contábil por **categoria × canal** (rede inteira), volume: *
 
 [![Captura da nova prévia HTML no Chrome; não é o Power BI](reports/etapa06/preview-desktop.png)](preview/index.html)
 
-A **prévia HTML** tem escopo fixo e não substitui o relatório nativo. A variante local do Power BI Desktop preserva as três páginas originais e acrescenta a cascata 2008 → 2009. A exportação DAX regular da variante passou em **198 de 198 comparações** nas tolerâncias originais; os três rankings preservaram a ordem. O [CSV público de totais por escopo](reports/etapa06/bridge_scopes.csv) e a [ponte por grupo](reports/etapa06/category_channel_bridge.csv) usam somente agregados autorizados. Não houve grupos excepcionais neste recorte.
+A **prévia HTML** é um arquivo de escopo fixo, não um relatório Power BI hospedado. O PBIP V2 permanece com três páginas; a **variante gerada localmente** acrescenta uma quarta página com a cascata nativa de 2008 → 2009. Na validação anterior em Desktop, a exportação DAX regular da variante passou em **198 de 198 comparações** nas tolerâncias originais; os três rankings preservaram a ordem. O resumo cobre as 33 chaves; os [108 pares brutos públicos](reports/etapa06/variant_measure/aggregates.csv) cobrem apenas os recortes agregados, sem as linhas dos rankings. O [CSV público de totais por escopo](reports/etapa06/bridge_scopes.csv) e a [ponte por grupo](reports/etapa06/category_channel_bridge.csv) usam somente agregados autorizados. Não houve grupos excepcionais neste recorte.
 
 ---
 

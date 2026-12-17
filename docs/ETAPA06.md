@@ -32,7 +32,7 @@ if ($LASTEXITCODE) { throw 'Bridge regression failed' }
 python scripts/etapa06.py --live .local-contoso --out .local-contoso/agregados --preview .local-contoso/preview.html
 ```
 
-A opção `-C` é apenas para a instância local demonstrativa e seu certificado; em outra instância use a política TLS aprovada. Não inclua caminhos, servidor privado, backup e senha em arquivos compartilháveis. Sem banco, `python scripts/etapa06.py` gera a prévia histórica e dois CSVs limitados aos totais anuais já publicados. Os resultados SQL locais de rankings ficam fora do material público; revise e publique apenas agregados autorizados.
+A opção `-C` é apenas para a instância local demonstrativa e seu certificado; em outra instância use a política TLS aprovada. Não inclua caminhos, servidor privado, backup e senha em arquivos compartilháveis. Sem banco, execute `python scripts/etapa06.py --out .local-contoso/historico --preview .local-contoso/preview-historica.html`: a prévia histórica e seus dois CSVs usam somente os totais anuais já publicados. Informe os dois destinos para não sobrescrever a prévia e os CSVs versionados. Os resultados SQL locais de rankings ficam fora do material público; revise e publique apenas agregados autorizados.
 
 O PowerShell 7 separa dados de mensagens com -r1 e o redirecionamento de stderr. Confira os arquivos .log; avisos de valores nulos nas somas condicionais da ponte são esperados. O parser rejeita linhas de dados malformadas.
 
@@ -74,20 +74,20 @@ Ordem da sequência: volume mantendo mix e receita/unidade de 2008; mix no volum
 Na exportação das medidas originais, a média por unidade veio em quatro casas decimais e excedeu a tolerância de 10⁻⁹ em 33 linhas. Não altere a tolerância: preserve o CSV de diferenças bruto. Exporte novamente com o mesmo comando do passo 2, acrescido de `-PrecisionDiagnostic` e use outro caminho em `-OutputCsv`. O diagnóstico recalcula no motor Tabular apenas o quociente, convertendo as duas medidas base para Double antes de DIVIDE. Rode a comparação com esse novo CSV e preserve o resultado separado. Com ambas as comparações, use:
 
 ```powershell
-python scripts/Summarize-SqlDax.py .local-contoso/diff-original.csv .local-contoso/diff-precision.csv reports/etapa06
+python scripts/Summarize-SqlDax.py .local-contoso/diff-original.csv .local-contoso/diff-precision.csv .local-contoso/resumo-diagnostico
 ```
 
 O comparador escreve `sql_dax_differences.csv` em cada execução, inclusive se a comparação original retornar código 1 por divergência de precisão; copie cada execução para o arquivo correspondente antes da próxima. O diagnóstico não reescreve o PBIP nem oculta diferenças do relatório.
 
 ## Variante local do Power BI Desktop (sem substituir a V2)
 
-Crie uma pasta nova a partir da raiz do repositório:
+A partir da raiz de uma cópia limpa, execute o comando abaixo com Python 3.12+. O gerador usa por padrão os arquivos públicos `reports/etapa06/bridge_scopes.csv` e `reports/etapa06/annual.csv`; ele não consulta SQL Server. Use um destino ainda inexistente. Abrir e validar o resultado no Power BI Desktop é uma etapa separada:
 
 ```powershell
 python scripts/build_contoso_pbip.py --out "$env:TEMP/Contoso-Etapa06-V3-Desktop"
 ```
 
-Abra o arquivo `Contoso_BI_V2.pbip` **da nova pasta**, não o da V2 no repositório. O gerador reaproveita as três páginas, ajusta exclusivamente a expressão da medida de receita por unidade (Double antes da divisão; formato de tela ainda com duas casas) e prepara uma quarta página de escopo fixo. O parâmetro de texto `PastaAgregadosEtapa06` aponta para os dois CSVs agregados na máquina em que o gerador roda (pode ser definido com `--aggregates`); o caminho gerado nunca entra no Git. Não há relacionamento entre a ponte e as tabelas do modelo. Só sete movimentos entram no visual: início de 2008 e seis efeitos. O **Total** nativo soma esses movimentos e representa 2009, sem incluir 2009 de novo como entrada. O carregamento da ponte falha se não fechar com o valor anual de 2009.
+Abra o arquivo `Contoso_BI_V2.pbip` **da nova pasta**, não o da V2 no repositório. O gerador preserva a V2 versionada de três páginas. Na cópia, ajusta a expressão da medida de receita por unidade (Double antes da divisão; formato de tela ainda com duas casas) e prepara uma quarta página de escopo fixo. O parâmetro de texto `PastaAgregadosEtapa06` aponta para os dois CSVs agregados na máquina em que o gerador roda (pode ser definido com `--aggregates`); o caminho gerado nunca entra no Git. Não há relacionamento entre a ponte e as tabelas do modelo. Só sete movimentos entram no visual: início de 2008 e seis efeitos. O **Total** nativo soma esses movimentos e representa 2009, sem incluir 2009 de novo como entrada. O carregamento da ponte falha se não fechar com o valor anual de 2009.
 
 O projeto original usa PBIR-Legacy. A Microsoft [não oferece suporte à edição externa do report.json legado](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report). Por isso, a confirmação visual em Desktop é necessária e a definição gerada não substitui um visual salvo pelo próprio aplicativo. Se uma versão do Desktop rejeitar o visual, crie o Waterfall nativo na cópia com Etapa no eixo e Receita e efeitos (USD mi) no valor, ordene Etapa crescente NA ordem do modelo e confira se Total é o encerramento de 2009. A versão testada no Desktop exibiu a ponte e o Total; a captura foi revisada em privado e não substitui a verificação de interações.
 
