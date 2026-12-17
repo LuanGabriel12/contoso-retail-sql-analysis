@@ -1,0 +1,24 @@
+name: Contoso evidence checks
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  decimal-evidence:
+    name: Decimal fixture and aggregate preview checks (no SQL engine)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s scripts -p "test_*.py" -v
+      - name: Historical preview in a temporary directory
+        shell: bash
+        run: |
+          dir="$(mktemp -d)"
+          python scripts/etapa06.py --out "$dir/evidence" --preview "$dir/preview.html"
+          grep -q 'REFERÊNCIA HISTÓRICA V2' "$dir/preview.html"
+          test -s "$dir/evidence/portfolio_bridge.csv"
+          git diff --exit-code

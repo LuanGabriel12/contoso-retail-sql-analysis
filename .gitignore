@@ -33,3 +33,8 @@ backups/
 *.zip
 Thumbs.db
 Desktop.ini
+
+# Etapa 06: saídas locais e bytecode
+.local-contoso/
+__pycache__/
+*.pyc

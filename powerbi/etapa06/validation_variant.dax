@@ -1,0 +1,23 @@
+// Desktop variant only. Compare these base amounts independently to SQL before visual testing.
+EVALUATE
+VAR Scoped2008Online =
+    CALCULATETABLE(ROW("receita", [Vendas Totais], "unidades", [Unidades Vendidas]),
+        TREATAS({2008}, 'DimDate'[CalendarYear]),
+        TREATAS({"Online"}, 'DimChannel'[ChannelName]))
+VAR Scoped2009StoreComputers =
+    CALCULATETABLE(ROW("receita", [Vendas Totais], "unidades", [Unidades Vendidas]),
+        TREATAS({2009}, 'DimDate'[CalendarYear]),
+        TREATAS({"Store"}, 'DimChannel'[ChannelName]),
+        TREATAS({"Computers"}, 'DimProduct'[ProductCategoryName]))
+RETURN UNION(
+    ADDCOLUMNS(Scoped2008Online, "recorte", "2008 / Online"),
+    ADDCOLUMNS(Scoped2009StoreComputers, "recorte", "2009 / Store / Computers")
+)
+
+EVALUATE
+SELECTCOLUMNS('PonteRede2008_2009',
+    "ordem", [Ordem], "etapa", [Etapa], "valor_usd", [Valor])
+ORDER BY [ordem]
+
+EVALUATE
+ROW("receita_final_automatica_usd", SUM('PonteRede2008_2009'[Valor]))

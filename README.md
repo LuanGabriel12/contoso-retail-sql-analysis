@@ -1,6 +1,22 @@
-# Contoso Retail | Business Intelligence & SQL Commercial Analysis (V2)
+# Contoso Retail Analytics | SQL Server, Power BI e DAX
 
-**Quick overview (EN).** Retail BI case study on the synthetic ContosoRetailDW dataset. SQL Server, T-SQL, Power BI and DAX support a three-page dashboard on 3.41 million sales rows, with SQL-to-DAX reconciliation across six reporting slices.
+**Por que a receita caiu com mais unidades?** Na reexecução em SQL Server, de 2008 para 2009 as unidades cresceram **20,06%**, mas a receita média por unidade caiu **24,22%** (de USD 248,99 para 188,68); o faturamento caiu **USD 370,75 milhões (−9,02%)**. O ganho de volume não compensou a redução da média unitária. Essa média carrega mix e preços realizados: não demonstra que uma promoção ou corte de preço causou a queda.
+
+**Por onde começar** · [Resumo executivo em PDF](reports/etapa06/resumo-executivo.pdf) · [Comparação SQL e DAX](reports/etapa06/variant_measure/summary_original_and_variant.csv) · [Como reproduzir a cascata no Power BI Desktop](docs/ETAPA06.md#variante-local-do-power-bi-desktop-sem-substituir-a-v2)
+
+Na decomposição contábil por **categoria × canal** (rede inteira), volume: **+USD 824,78 mi**; mix: **−USD 450,33 mi**; receita por unidade dentro dos grupos: **−USD 745,19 mi**. Eu investigaria primeiro eletrodomésticos e câmeras nas lojas físicas: juntas, as duas categorias perderam USD 317,20 mi, enquanto as outras seis compensaram USD 19,95 mi líquidos.
+
+**Quick overview (EN).** Live read-only SQL Server checks confirm the original annual totals and separate volume, mix and within-group unit revenue at category and category × channel levels. The aggregate-only HTML preview is not a Power BI capture. A real Power BI Desktop refresh verified the nine SQL/DAX controls: the original revenue-per-unit measure returns four decimals, while a separate Double diagnostic matches all 198 cells within the original tolerances. Raw differences are retained. The separate updated Desktop variant also matches all 198 in a regular export, without the diagnostic switch.
+
+[Arquivo da prévia HTML (abra localmente)](preview/index.html) · [Validação e pendências](reports/etapa06/VALIDACAO.md) · [Reprodução e entrevista](docs/ETAPA06.md) · [T-SQL](sql/etapa06/) · [DAX](powerbi/etapa06/reconciliation.dax) · [Variante local PBIP](docs/ETAPA06.md#variante-local-do-power-bi-desktop-sem-substituir-a-v2)
+
+[![Captura da nova prévia HTML no Chrome; não é o Power BI](reports/etapa06/preview-desktop.png)](preview/index.html)
+
+A **prévia HTML** é um arquivo de escopo fixo, não um relatório Power BI hospedado. O PBIP V2 permanece com três páginas; a **variante gerada localmente** acrescenta uma quarta página com a cascata nativa de 2008 → 2009. Na validação anterior em Desktop, a exportação DAX regular da variante passou em **198 de 198 comparações** nas tolerâncias originais; os três rankings preservaram a ordem. O resumo cobre as 33 chaves; os [108 pares brutos públicos](reports/etapa06/variant_measure/aggregates.csv) cobrem apenas os recortes agregados, sem as linhas dos rankings. O [CSV público de totais por escopo](reports/etapa06/bridge_scopes.csv) e a [ponte por grupo](reports/etapa06/category_channel_bridge.csv) usam somente agregados autorizados. Não houve grupos excepcionais neste recorte.
+
+---
+
+## V2 · documentação histórica preservada
 
 [Dashboard screenshot](reports/01_powerbi_visao_executiva.png) · [SQL–DAX validation](reports/sql_dax_validation_report.md)
 
